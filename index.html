@@ -1,11 +1,51 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta cahrset="UTF-8">
+    <meta charset="UTF-8">
     <title>Forja de Itens</title>
 </head>
 <body style="background-color: #222; color:#fff; font-family:Arial; padding: 20px;">
     <h1>Forja Mágica</h1>
+    <button onclick= "forjarArma()" style="padding: 10px; cursor: pointer;">Melhorar Espada</button>
+    <div id="resultado" style="margin-top: 20px; font-size: 20px;"></div>
+
+<script>
+    const materiaisBasicos = { Ferro, Madeira, Couro};
+    const materiaisMagicos = { PóDeFada, CristalDeFogo};
+    let estoqueCompleto = {};
+    const somarDano = (danoBase, buff) => danoBase + buff;
+
+    let espadaBase = {
+        nome: "Espada de Ferro",
+        dano: 15,
+        durabilidade: 100
+    };
+
+    function forjarArma(){
+        let buffMágico = { elemento: "Fogo", danoExtra: 10};
+        let espadaEvoluida = {
+            ...espadaBase,
+            ...buffMágico,
+            nome: "Espada Flamejante", 
+            danoTotal: somarDano(espadaBase.dano, buffMágico.danoExtra)
+        };
+
+        exibirResultado(espadaEvoluida);
     
-</body>
+    function exibirResultado(arma){
+        const {nome, danoTotal, elemento, durabilidade} = arma;
+        let div = document.getElementById('resultado');
+        div.innerHTML = `
+            <h3>Item: ${nome}</h3>
+            <p>Dano Máximo: ${danoTotal}</p>
+            <p>Elemento Especial: ${elemento}</p>
+            <p>Durabilidade: ${durabilidade}</p>
+        
+        `;
+    }
+    }    
+    
+
+</script>
+    </body>
 </html>
